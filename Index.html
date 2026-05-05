@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="google-site-verification" content="pcTxMPhPvaKqGZDO75TYUY2yx4rF1WvPz3wZ-4zG2R8"/>
+  <meta name="theme-color" content="#FFD700">
+  <!-- GOOGLE SEO CONTENT - THINGS GOOGLE LIKE -->
+  <meta name="description" content="DennyTech - 17yr Old Web Creator & Software Engineer Lagos Nigeria. I build fast websites, mobile apps, POS systems for Nigerian businesses. Affordable tech solutions.">
+  <meta name="keywords" content="web developer Lagos, software engineer Nigeria, DennyTech, mobile app creator, POS system Lagos, website design Nigeria, young Nigerian coder">
+  <title>DennyTech - Web Creator & Software Engineer Lagos Nigeria</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #0FFF;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    #app {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #000;
+      padding: 8px 0;
+      border-bottom: 2px solid #FF0000;
+      z-index: 1000;
+      text-align: center;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    #menu span {
+      color: #ff0;
+      margin: 0 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 10px;
+      padding: 4px 6px;
+      display: inline-block;
+    }
+    #menu span.active {
+      color: #FF0;
+      border-bottom: 2px solid #FF0000;
+    }
+
+    #searchBar {
+      position: fixed;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      z-index: 999;
+      background: #FFF;
+      border: 3px solid #000;
+      border-radius: 25px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+    }
+    #searchInput {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      padding: 6px;
+      background: transparent;
+    }
+    #searchBtn {
+      background: #FF0000;
+      color: #FFF;
+      border: none;
+      border-radius: 15px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #slider {
+      display: flex;
+      width: 800%;
+      height: 100%;
+      transition: transform 0.3s ease-out;
+      will-change: transform;
+    }
+
+.page {
+      width: 12.5%;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 150px 15px 90px 15px;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #header {
+      background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+      padding: 20px 15px;
+      text-align: center;
+      border-bottom: 4px solid #FF0000;
+      margin-bottom: 15px;
+      border-radius: 0 0 15px 15px;
+    }
+    #header h1 {
+      font-size: 38px;
+      color: #FFD700;
+      text-shadow: 3px 3px 0px #FF0000;
+      margin-bottom: 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    #header h2 {
+      font-size: 16px;
+      color: #FFF;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    #header p {
+      font-size: 12px;
+      color: #FFD700;
+      margin-bottom: 15px;
+    }
+.stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 15px;
+    }
+.stat {
+      text-align: center;
+    }
+.stat-num {
+      font-size: 24px;
+      color: #FFD700;
+      font-weight: bold;
+    }
+.stat-text {
+      font-size: 9px;
+      color: #FFF;
+      margin-top: 2px;
+    }
+
+.youtube-box {
+      background: #FF00FF;
+      color: #00FF00;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 15px 0;
+      border: 3px solid #000;
+      position: relative;
+    }
+.youtube-box a {
+      color: #FFF;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+.youtube-box span {
+      font-size: 11px;
+      display: block;
+      margin-top: 4px;
+    }
+
+.card {
+      background: #000;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #FF0000;
+    }
+.card h3 {
+      color: #FFD700;
+      font-size: 16px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #FF0000;
+    }
+.writing {
+      color: #FFF;
+      font-size: 13px;
+      margin: 8px 0;
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.5;
+    }
+.writing:before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #FFD700;
+      font-weight: bold;
+    }
+.badge {
+      display: inline-block;
+      background: #FF0000;
+      color: #FFF;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 9px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+.form-box {
+      background: #000;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #25D366;
+    }
+.form-box h3 {
+      color: #FFD700;
+      font-size: 18px;
+      margin-bottom: 15px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+.input-label {
+      color: #FFD700;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      margin-top: 12px;
+      display: block;
+    }
+.input-field {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #FFD700;
+      border-radius: 8px;
+      background: #1a1a1a;
+      color: #FFF;
+      font-size: 14px;
+      outline: none;
+    }
+.input-field:focus {
+      border: 2px solid #25D366;
+    }
+.textarea-field {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #FFD700;
+      border-radius: 8px;
+      background: #1a1a1a;
+      color: #FFF;
+      font-size: 14px;
+      outline: none;
+      min-height: 80px;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+.whatsapp-btn {
+      width: 100%;
+      background: #25D366;
+      color: #FFF;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 0 #1a8a3f;
+    }
+.whatsapp-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #1a8a3f;
+    }
+
+.picture-gallery {
+      background: #000;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid #FFD700;
+    }
+.picture-gallery h3 {
+      color: #FFD700;
+      font-size: 9px;
+      margin-bottom: 7px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+.gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+.gallery-img {
+      width: 5%;
+      height: 6px;
+      object-fit: cover;
+      border-radius: 1.5px;
+      border: 10px solid #FF0000;
+    }
+
+   /* NEW: BIG PICTURE BOX FOR YOUR WORK - BOSS THIS ONE */
+  .work-image-box {
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 25px 0;
+      border: 3px solid #FFD700;
+      text-align: center;
+    }
+  .work-image-box img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      border: 3px solid #FF0000;
+      margin-bottom: 10px;
+    }
+  .work-image-box p {
+      color: #FFD700;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    #leftBtn, #rightBtn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 35px;
+      height: 35px;
+      background: #FF0000;
+      border: 2px solid #000;
+      border-radius: 50%;
+      z-index: 999;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #FFF;
+      font-weight: bold;
+    }
+    #leftBtn { left: 8px; }
+    #rightBtn { right: 8px; }
+
+    #dots {
+      position: fixed;
+      bottom: 15px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      z-index: 100;
+      padding: 5px 0;
+    }
+.dot {
+      height: 7px;
+      width: 7px;
+      margin: 0 4px;
+      background-color: #000;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+      border: 1px solid #FFD700;
+      transition: all 0.3s;
+    }
+.dot.active {
+      background-color: #FF0000;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    #pageIndicator {
+      position: fixed;
+      bottom: 45px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: #FF0000;
+      z-index: 99;
+      background: #000;
+      padding: 8px 0;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: #FF0000;
+      margin-bottom: 15px;
+      text-align: center;
+      text-shadow: 2px 2px 0px #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="menu">
+    <span onclick="goTo(0)" class="active">HOME</span>
+    <span onclick="goTo(1)">WEBSITE</span>
+    <span onclick="goTo(2)">SOFTWARE</span>
+    <span onclick="goTo(3)">TECH</span>
+    <span onclick="goTo(4)">GAMES</span>
+    <span onclick="goTo(5)">APPS</span>
+    <span onclick="goTo(6)">AI/BOT</span>
+    <span onclick="goTo(7)">CONTACT</span>
+  </div>
+
+  <div id="searchBar">
+    <input type="text" id="searchInput" placeholder="Search Google or DennyTech Services...">
+    <button id="searchBtn" onclick="searchGoogle()">Search</button>
+  </div>
+
+  <div id="leftBtn" onclick="moveLeft()">◀</div>
+  <div id="rightBtn" onclick="moveRight()">▶</div>
+
+  <div id="pageIndicator">PAGE 1 OF 8 - SWIPE LEFT ←</div>
+
+  <div id="dots">
+    <span class="dot active" onclick="goTo(0)"></span>
+    <span class="dot" onclick="goTo(1)"></span>
+    <span class="dot" onclick="goTo(2)"></span>
+    <span class="dot" onclick="goTo(3)"></span>
+    <span class="dot" onclick="goTo(4)"></span>
+    <span class="dot" onclick="goTo(5)"></span>
+    <span class="dot" onclick="goTo(6)"></span>
+    <span class="dot" onclick="goTo(7)"></span>
+  </div>
+
+  <div id="app">
+    <div id="slider">
+
+      <div class="page">
+        <div id="header">
+          <h1>DENNYTECH</h1>
+          <h2>WEB CREATOR & SOFTWARE ENGINEER</h2>
+          <p>17 Year Old Tech Genius Building Digital Solutions | Lagos, Nigeria</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num">17YRS</div>
+              <div class="stat-text">YOUNG CODER</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-text">NIGERIAN</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">24/7</div>
+              <div class="stat-text">LEARNING</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="youtube-box">
+          <a href="https://youtube.com/@okonkwodestiny-v9y4d"target="_blank">
+            📺 MAIN CHANNEL: @DennyTechNG<br>
+            <span>Web Design + Coding + Tech Tutorials Lagos</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <h3>✅ WHY CHOOSE DENNYTECH</h3>
+          <div class="writing">1. Fast Mobile-First Websites <span class="badge">SPEED</span></div>
+          <div class="writing">2. Affordable for Nigerian Businesses <span class="badge">₦</span></div>
+          <div class="writing">3. Google SEO Optimized <span class="badge">GOOGLE</span></div>
+          <div class="writing">4. Young & Creative Ideas</div>
+          <div class="writing">5. Personal WhatsApp Support</div>
+          <div class="writing">6. Lagos Based - Fast Response</div>
+          <div class="writing">7. Custom Code - No Template <span class="badge">UNIQUE</span></div>
+          <div class="writing">8. Clean Code & Fast Loading<span class="badge">PERFORMANCE</span></div>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>WEBSITE SERVICES LAGOS</h2>
+        <div class="card">
+          <h3>🌐 WEBSITE PACKAGES</h3>
+          <div class="writing">1. Business Website Design - For shops & companies</div>
+          <div class="writing">2. Portfolio Websites - For barbers, tailors, artists</div>
+          <div class="writing">3. School Websites - Results, admission, gallery</div>
+          <div class="writing">4. Church Website + Livestream Setup</div>
+          <div class="writing">5. E-commerce Store - Sell online in Nigeria</div>
+        </div>
+
+        <div class="card">
+          <h3>🔥 WHY EVERY BUSINESS NEED WEBSITE</h3>
+          <div class="writing">Customers search Google before they buy from you</div>
+          <div class="writing">Your shop dey open 24/7 online even when you sleep</div>
+          <div class="writing">Look more professional than competitor wey no get site</div>
+          <div class="writing">Collect orders through WhatsApp from website</div>
+        </div>
+
+        <!-- BOSS YOUR PICTURE BOX FOR PAGE 2 - CHANGE "website-work.jpg" TO YOUR PICTURE NAME -->
+        <div class="work-image-box">
+          <img src="pic.jpg" alt="DennyTech building professional business website for Lagos client" class="jpg">
+          <p>My Work: Business Website For Nigerians - Fast & Mobile Friendly</p>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>SOFTWARE ENGINEERING</h2>
+        <div class="card">
+          <h3>💻 CUSTOM SOFTWARE NIGERIA</h3>
+          <div class="writing">1. Mobile POS System - For shops & supermarkets</div>
+          <div class="writing">2. School Management Software - Fees & results</div>
+          <div class="writing">3. Inventory System - Track your stock easy</div>
+          <div class="writing">4. Church Management - Members & tithe recordsu</div>
+        </div>
+
+        <div class="card">
+          <h3>⚡ BENEFITS OF DENNYTECH SOFTWARE</h3>
+          <div class="writing">No monthly fees like foreign apps - Pay once</div>
+          <div class="writing">Built for Nigerian business - Naira, local needs</div>
+          <div class="writing">I dey Lagos - Fast support & updates</div>
+          <div class="writing">Work offline - No internet wahala</div>
+        </div>
+
+        <!-- BOSS YOUR PICTURE BOX FOR PAGE 3 - CHANGE "software-work.jpg" -->
+        <div class="work-image-box">
+          <img src="pic8.jpg" alt="DennyTech coding custom software for Nigerian retail shop">
+          <p>My Work:  software For Retail Shop - Saves Time & Money</p>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>PHONE & LAPTOP TECH</h2>
+        <div class="card">
+          <h3>🔧 TECH REPAIR SERVICES LAGOS</h3>
+          <div class="writing">1. Windows Installation & Speed Optimization</div>
+          <div class="writing">2. Virus Removal & Complete System Cleanup</div>
+          <div class="writing">3. Phone Software Flashing & Unlocking</div>
+          <div class="writing">4. Data Recovery From Dead Phone/Laptop</div>
+          <div class="writing">5. Microsoft Office Installation</div>
+        </div>
+
+        <div class="card">
+          <h3>📍 WHY TRUST DENNYTECH FOR REPAIRS</h3>
+          <div class="writing">17yr old tech genius - I learn fast, fix fast</div>
+          <div class="writing">Honest pricing - No hidden charges</div>
+          <div class="writing">Free tech advice on WhatsApp</div>
+          <div class="writing">Pick up & delivery available Lagos</div>
+        </div>
+
+        <!-- BOSS YOUR PICTURE BOX FOR PAGE 4 - CHANGE "tech-work.jpg" -->
+        <div class="work-image-box">
+          <img src="pic6.jpg" alt="DennyTech fixing laptop and upgrading phone software in Lagos">
+          <p>My Work: Laptop  & Software Setup - Customer Happy</p>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>GAME DEVELOPMENT</h2>
+        <div class="card">
+          <h3>🎮 GAME SERVICES NIGERIA</h3>
+          <div class="writing">1. 2D Android Game - For Google Play Store</div>
+          <div class="writing">2. Unity 3D Game - Advanced graphics</div>
+          <div class="writing">3. HTML5 Web Game - Play on browser</div>
+          <div class="writing">4. Game Reskin - Change graphics & publish</div>
+        </div>
+
+        <div class="card">
+          <h3>💡 YOU GET GAME IDEA?</h3>
+          <div class="writing">Danfo Driver Game, Lagos Story Game, etc</div>
+          <div class="writing">I fit code am from scratch to Play Store</div>
+          <div class="writing">Make money from ads & in-app purchases</div>
+          <div class="writing">Nigerian stories go viral fast!</div>
+        </div>
+
+        <!-- BOSS YOUR PICTURE BOX FOR PAGE 5 - CHANGE "game-work.jpg" -->
+        <div class="work-image-box">
+          <img src="pic2.jpg" alt="DennyTech developing 2D Android game for Nigerian youth">
+          <p>My Work: 2D Android Game Project - Ready For Play Store</p>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>MOBILE APPS</h2>
+        <div class="card">
+          <h3>📱 APP DEVELOPMENT LAGOS</h3>
+          <div class="writing">1. Android App Development - Java/Kotlin</div>
+          <div class="writing">2. iOS App Development - Swift</div>
+          <div class="writing">3. Flutter Cross Platform - 1 Code 2 Apps</div>
+          <div class="writing">4. Play Store Publishing Help</div>
+          <div class="writing">5. App Store Optimization (ASO)</div>
+        </div>
+
+        <div class="card">
+          <h3>🚀 HOW YOUR APP GO MAKE MONEY</h3>
+          <div class="writing">Sell app for $1-$5 on Play Store/App Store</div>
+          <div class="writing">Put Google AdMob ads inside app</div>
+          <div class="writing">Monthly subscription model</div>
+          <div class="writing">In-app purchases for features</div>
+        </div>
+
+        <!-- BOSS YOUR PICTURE BOX FOR PAGE 6 - CHANGE "app-work.jpg" -->
+        <div class="work-image-box">
+          <img src="pic9.jpg" alt="DennyTech building Android mobile app for Nigerian client"class="pic9">
+          <p>My Work: Mobile App Development - Clean UI, Fast Performance</p>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>AI & BOT DEVELOPMENT</h2>
+        <div class="card">
+          <h3>🤖 AI/BOT SERVICES NIGERIA</h3>
+          <div class="writing">1. WhatsApp Auto-Reply Chatbot - 24/7</div>
+          <div class="writing">2. Telegram Bot For Business</div>
+          <div class="writing">3. Website AI Chatbot - Answer customers</div>
+          <div class="writing">4. Facebook Messenger Bot</div>
+          <div class="writing">5. Instagram Auto DM Bot</div>
+        </div>
+
+        <div class="card">
+          <h3>⚡ WHY BUSINESS NEED BOT</h3>
+          <div class="writing">Answer customers even when you sleep</div>
+          <div class="writing">Save time - No more repeat questions</div>
+          <div class="writing">Collect orders automatically</div>
+          <div class="writing">Look professional & modern</div>
+        </div>
+        <div>
+         <h3> pls all CLIENT are expected to pay an advance before work commence</h3>
+        </div>
+      </div>
+
+      <div class="page">
+        <h2>CONTACT DENNYTECH</h2>
+        <div class="card">
+          <h3>📞 CONTACT INFO</h3>
+          <div class="writing">CEO: Okonkwo Destiny - 17 Years Old</div>
+          <div class="writing">WhatsApp: +234 813 615 8490</div>
+          <div class="writing">Email: dokonkwo85@gmail.com</div>
+          <div class="writing">Location: Lagos, Nigeria</div>
+          <div class="writing">Available: Mon-Sat 9am-8pm WAT</div>
+        </div>
+
+        <div class="form-box">
+          <h3>📝 INSTANT CLIENT INQUIRY</h3>
+
+          <label class="input-label">YOUR PHONE NUMBER</label>
+          <input type="tel" class="input-field" id="clientPhone" placeholder="e.g. 08012345678">
+
+          <label class="input-label">YOUR EMAIL ADDRESS</label>
+          <input type="email" class="input-field" id="clientEmail" placeholder="e.g. you@gmail.com">
+
+          <label class="input-label">WETIN YOU WANT?</label>
+          <textarea class="textarea-field" id="clientProduct" placeholder="Website? App? Game? Software? Tell me your idea..."></textarea>
+
+          <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+            💬 SEND TO DENNY ON WHATSAPP
+          </button>
+        </div>
+         <style>
+  .gallery-box {
+    width: 100%;
+    max-width: 600px;  /* How wide you want the box */
+    margin: 20px auto;
+    background: #000;
+    border: 3px solid yellow;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  
+  .gallery-box img {
+    width: 100%;  
+    height: auto;  /* This stop zooming */
+    max-height: 400px;  /* Pic no go too tall */
+    object-fit: contain;  /* THIS ONE SHOW FULL PIC, NO CUT */ 
+    display: block;
+    margin: 0 auto;
+  }
+  
+  .gallery-title {
+    color: yellow;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="gallery-box">
+  <div class="gallery-title">🖼️ MY WORK GALLERY</div>
+  <img src="pic12(1).jpg" alt="DennyTech building Android mobile app for Nigerian client">
+  <div style="color: red; text-align: center; margin-top: 10px;">PAGE 8 OF 8 - SWIPE → RIGHT</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  let current = 0;
+  const slider = document.getElementById('slider');
+  const pages = document.querySelectorAll('.page');
+  const dots = document.querySelectorAll('.dot');
+  const menuItems = document.querySelectorAll('#menu span');
+  const total = pages.length;
+  const indicator = document.getElementById('pageIndicator');
+
+  let startX = 0;
+  let currentX = 0;
+  let isDragging = false;
+
+  function update() {
+    slider.style.transform = `translateX(-${current * 12.5}%)`;
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+    });
+
+    menuItems.forEach((item, i) => {
+      item.classList.toggle('active', i === current);
+    });
+
+    indicator.textContent = `PAGE ${current + 1} OF ${total} - SWIPE ${current === 0? 'LEFT ←' : current === total - 1? '→ RIGHT' : 'LEFT ← OR → RIGHT'}`;
+  }
+
+  function goTo(n) {
+    if (n >= 0 && n < total) {
+      current = n;
+      update();
+    }
+  }
+
+  function moveLeft() {
+    if (current > 0) {
+      current--;
+      update();
+    }
+  }
+
+  function moveRight() {
+    if (current < total - 1) {
+      current++;
+      update();
+    }
+  }
+
+  const app = document.getElementById('app');
+
+  app.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+  }, { passive: true });
+
+  app.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    currentX = e.touches[0].clientX;
+  }, { passive: true });
+
+  app.addEventListener('touchend', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+
+    const diff = startX - currentX;
+    const threshold = 50;
+
+    if (Math.abs(diff) > threshold) {
+      if (diff > 0) {
+        moveRight();
+      } else {
+        moveLeft();
+      }
+    }
+  }, { passive: true });
+
+  function searchGoogle() {
+    const query = document.getElementById('searchInput').value;
+    if (query) {
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+    }
+  }
+
+  document.getElementById('searchInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') searchGoogle();
+  });
+
+  function sendToWhatsApp() {
+    const phone = document.getElementById('clientPhone').value;
+    const email = document.getElementById('clientEmail').value;
+    const product = document.getElementById('clientProduct').value;
+
+    if (!phone ||!email ||!product) {
+      alert('BOSS ABEG FILL ALL THE BOXES FIRST!');
+      return;
+    }
+
+    const message = `*NEW CLIENT INQUIRY FROM DENNYTECH WEBSITE*%0A%0A*CLIENT PHONE:* ${encodeURIComponent(phone)}%0A*CLIENT EMAIL:* ${encodeURIComponent(email)}%0A*PRODUCT REQUEST:* ${encodeURIComponent(product)}%0A%0A_Please reply this client ASAP_`;
+
+    window.location.href = `https://wa.me/2348136158490?text=${message}`;
+  }
+
+  update();
+</script>
+
+</body>
+</html>
